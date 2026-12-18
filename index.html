@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>اختبار لغتي - الصف الخامس</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Arial, sans-serif; }
+  body { 
+    min-height:100vh; 
+    background:linear-gradient(135deg,#1e3c72,#2a5298,#6dd5ed); 
+    display:flex; justify-content:center; align-items:center; 
+    padding:15px; 
+  }
+  .box { 
+    width:100%; max-width:520px; background:#fff; 
+    border-radius:24px; padding:25px 20px; 
+    box-shadow:0 20px 50px rgba(0,0,0,0.4); 
+    text-align:center; 
+  }
+  h1 { color:#1e3c72; font-size:1.8rem; margin-bottom:8px; }
+  p.sub { color:#666; font-size:1rem; margin-bottom:20px; }
+  input { 
+    width:100%; padding:16px; border:2px solid #1e3c72; 
+    border-radius:14px; font-size:1.2rem; text-align:center; margin-bottom:20px; 
+  }
+  .btn { 
+    width:100%; padding:18px; border:none; border-radius:14px; 
+    background:linear-gradient(135deg,#1e3c72,#2a5298); 
+    color:#fff; font-size:1.3rem; font-weight:bold; cursor:pointer; 
+  }
+  .btn:hover { filter:brightness(1.1); }
+  .hidden { display:none; }
+  .info { display:flex; justify-content:space-between; color:#1e3c72; font-weight:bold; font-size:1.1rem; margin-bottom:12px; }
+  .qbox { background:#f4f8ff; border-radius:16px; padding:20px; margin-bottom:20px; }
+  .qbox h2 { color:#1e3c72; font-size:1.45rem; line-height:1.5; }
+  .opt { 
+    display:block; width:100%; padding:18px 14px; margin-bottom:12px; 
+    border:2px solid #ccc; border-radius:14px; background:#fff; 
+    font-size:1.2rem; cursor:pointer; text-align:right; 
+    min-height:64px; display:flex; align-items:center; justify-content:flex-end;
+  }
+  .opt:hover { border-color:#2a5298; background:#f4f8ff; }
+  .correct { background:#d4edda; border-color:#28a745; color:#155724; font-weight:bold; }
+  .wrong { background:#f8d7da; border-color:#dc3545; color:#721c24; font-weight:bold; }
+  .opt:disabled { opacity:0.85; cursor:default; }
+  .score { font-size:3.5rem; color:#1e3c72; font-weight:bold; margin:20px 0; }
+  .msg { font-size:1.3rem; font-weight:bold; color:#1e3c72; margin-bottom:15px; }
+  .name-result { color:#666; font-size:1rem; margin-bottom:20px; }
+
+  /* ✨ مفاجأة الطالب المثالي ✨ */
+  #perfectBox {
+    margin-top:20px;
+    padding:25px 15px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#fff8dc,#ffe066,#ffd700,#ffec8b,#ffd700);
+    background-size:300% 300%;
+    animation:goldShift 4s ease infinite;
+    box-shadow:0 0 30px rgba(255,215,0,0.8), 0 0 60px rgba(255,215,0,0.4), inset 0 0 20px rgba(255,255,255,0.6);
+    border:3px solid #ffcc00;
+  }
+  #perfectBox .crown {
+    font-size:3rem;
+    animation:bounce 1.2s ease-in-out infinite;
+    display:block;
+    margin-bottom:8px;
+  }
+  #perfectBox .heroName {
+    font-size:1.9rem;
+    font-weight:900;
+    color:#8B4513;
+    text-shadow:
+      0 0 8px #ffd700,
+      0 0 16px #ffed4e,
+      0 0 24px #fff8dc,
+      2px 2px 0 #fff,
+      -1px -1px 0 #fff;
+    line-height:1.6;
+    animation:glowPulse 1.8s ease-in-out infinite alternate;
+    letter-spacing:0.5px;
+  }
+  #perfectBox .futureLine {
+    margin-top:18px;
+    font-size:1.15rem;
+    font-weight:bold;
+    color:#4a2500;
+    background:rgba(255,255,255,0.75);
+    border-radius:14px;
+    padding:14px 10px;
+    line-height:1.9;
+    border:2px dashed #d4af37;
+    animation:fadeInUp 1.2s ease forwards;
+  }
+  #perfectBox .futureLine span {
+    color:#b8860b;
+    font-weight:900;
+    text-shadow:0 0 6px rgba(255,215,0,0.9);
+  }
+  @keyframes goldShift {
+    0% { background-position:0% 50%; }
+    50% { background-position:100% 50%; }
+    100% { background-position:0% 50%; }
+  }
+  @keyframes glowPulse {
+    0% { text-shadow: 0 0 6px #ffd700, 0 0 14px #ffed4e, 0 0 22px #fff8dc, 2px 2px 0 #fff; }
+    100% { text-shadow: 0 0 14px #ffd700, 0 0 28px #ffed4e, 0 0 46px #fff8dc, 0 0 70px #ffd700, 2px 2px 0 #fff; }
+  }
+  @keyframes bounce {
+    0%, 100% { transform:translateY(0) rotate(-8deg); }
+    50% { transform:translateY(-12px) rotate(8deg); }
+  }
+  @keyframes fadeInUp {
+    from { opacity:0; transform:translateY(20px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  /* 🎊 قصاصات الاحتفال */
+  .confetti {
+    position:fixed;
+    top:-20px;
+    font-size:22px;
+    animation:fall linear forwards;
+    pointer-events:none;
+    z-index:9999;
+  }
+  @keyframes fall {
+    to {
+      transform:translateY(110vh) rotate(720deg);
+      opacity:0;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="box">
+
+  <!-- شاشة البداية -->
+  <div id="start">
+    <h1>📝 اختبار لغتي</h1>
+    <p class="sub">الصف الخامس الابتدائي</p>
+    <input type="text" id="name" placeholder="✍️ اكتب اسمك">
+    <button class="btn" onclick="startQuiz()">🚀 ابدأ الاختبار</button>
+  </div>
+
+  <!-- شاشة الاختبار -->
+  <div id="quiz" class="hidden">
+    <div class="info">
+      <span id="counter">السؤال 1 من 30</span>
+      <span id="scoreDisplay">النقاط: 0</span>
+    </div>
+    <div class="qbox"><h2 id="question"></h2></div>
+    <div id="options"></div>
+  </div>
+
+  <!-- شاشة النتيجة -->
+  <div id="result" class="hidden">
+    <h1>🎉 النتيجة النهائية</h1>
+    <div class="score" id="finalScore">0 / 30</div>
+    <div class="msg" id="msg"></div>
+    <div class="name-result" id="nameResult"></div>
+
+    <!-- ✨ صندوق الطالب المثالي (يظهر فقط عند 30/30) -->
+    <div id="perfectBox" class="hidden">
+      <span class="crown">👑</span>
+      <div class="heroName" id="heroName"></div>
+      <div class="futureLine" id="futureLine"></div>
+    </div>
+
+    <button class="btn" style="margin-top:20px;" onclick="location.reload()">🔄 إعادة الاختبار</button>
+  </div>
+
+</div>
+
+<script>
+var questions = [
+  { q:"الكلمة التي تدل على جمع مذكر سالم:", o:["الكتب","الطالبات","المعلمون","البساتين"], a:2 },
+  { q:"الكلمة التي تدل على جمع مؤنث سالم:", o:["الأوقات","الطالبات","الأبيات","المسلمون"], a:1 },
+  { q:"الكلمة التي تدل على جمع تكسير:", o:["مهندسون","معلومات","صادقون","أقلام"], a:3 },
+  { q:"من الأفعال الخمسة:", o:["كتب","اكتب","نكتب","يكتبون"], a:3 },
+  { q:"الفعل الذي ليس من الأفعال الخمسة:", o:["تلعبان","يلعب","يلعبون","تلعبين"], a:1 },
+  { q:"من الأسماء الخمسة:", o:["عم","خال","أخو","جد"], a:2 },
+  { q:"الكلمة التي تدل على مثنى:", o:["طالبان","بستان","إنسان","ميدان"], a:0 },
+  { q:"مفرد كلمة (المكتبات):", o:["المكتب","المكتبة","الكاتب","الكتاب"], a:1 },
+  { q:"جمع كلمة (نافذة):", o:["نافذتان","نافذون","نفوذ","نوافذ"], a:3 },
+  { q:"اتصل بالفعل (تكتبين):", o:["ياء المخاطبة","واو الجماعة","ألف الاثنين","نون النسوة"], a:0 },
+  { q:"(يا خالد، اجتهد) بدأت الجملة بأسلوب:", o:["تعجب","استفهام","نداء","نفي"], a:2 },
+  { q:"(ما أجمل السماء!) نوع الأسلوب:", o:["نداء","استفهام","نفي","تعجب"], a:3 },
+  { q:"(العلم أنفع من المال) نوع الأسلوب:", o:["تعجب","تفضيل","نداء","نهي"], a:1 },
+  { q:"أداة النداء من الكلمات الآتية:", o:["يا","هل","لم","لا"], a:0 },
+  { q:"الشمس ...... من القمر.", o:["كبيرة","تكبر","أكبر","كبار"], a:2 },
+  // ✅ الواو لأن "أبوك" من الأسماء الخمسة
+  { q:"(جاء أبوك) علامة رفع الفاعل:", o:["الضمة","الواو","الألف","الفتحة"], a:1 },
+  { q:"(المجتهدان ناجحان) علامة رفع المبتدأ:", o:["الواو","الضمة","ثبوت النون","الألف"], a:3 },
+  { q:"(المعلمون مخلصون في عملهم) الخبر هو:", o:["المعلمون","في","مخلصون","عملهم"], a:2 },
+  { q:"(قرأ الطالب قصة ممتعة) الفاعل هو:", o:["الطالب","قرأ","قصة","ممتعة"], a:0 },
+  { q:"الطالبان ......", o:["مجتهدان","مجتهدون","مجتهدين","مجتهدات"], a:0 },
+  // ✅ الياء لأن "أخيك" مجرور بحرف الجر "على"
+  { q:"سلمت على ......", o:["أخوك","أخاك","أخيك","أَخ"], a:2 },
+  { q:"(المهندسون يبنون الجسور) علامة رفع الفعل المضارع:", o:["الضمة","الواو","الألف","ثبوت النون"], a:3 },
+  { q:"الكلمة المكتوبة كتابة صحيحة:", o:["سَأَال","سُؤال","سُئال","سُءال"], a:1 },
+  { q:"الكلمة المكتوبة كتابة صحيحة:", o:["رَعْس","رَوْس","رَأَس","رَنْس"], a:2 },
+  { q:"الكلمة المكتوبة كتابة صحيحة:", o:["كؤوس","كوس","كؤس","كاؤس"], a:0 },
+  { q:"عند وصل الحروف (ي - ت - ء - ث - ر) نكتب:", o:["يتوثر","يتأثر","يتنثر","يتءثر"], a:1 },
+  // ✅ هواؤه: همزة متوسطة مفتوحة قبلها ألف ساكنة
+  { q:"الجوّ لطيف، و ...... نقي.", o:["هواءُه","هوائه","هوأه","هواؤه"], a:3 },
+  // ✅ سَأَلَ: همزة متوسطة مفتوحة قبلها مفتوح
+  { q:"الكلمة التي كُتبت همزتها المتوسطة على ألف:", o:["سَأَلَ","سُئلَ","مُؤْمِن","قراءة"], a:0 },
+  // ✅ ساكنة وما قبلها مضموم
+  { q:"كُتبت الهمزة على الواو في (مُؤْمِن) لأنها:", o:["مضمومة وما قبلها ساكن","مفتوحة وما قبلها مفتوح","ساكنة وما قبلها مضموم","ساكنة وما قبلها مكسور"], a:2 },
+  // ✅ ساكنة وما قبلها مفتوح
+  { q:"كُتبت الهمزة على الألف في (فَأَر) لأنها:", o:["مفتوحة وما قبلها ساكن","ساكنة وما قبلها مفتوح","مضمومة وما قبلها مفتوح","ساكنة وما قبلها مكسور"], a:1 }
+];
+
+var current = 0;
+var score = 0;
+var studentName = "";
+
+function startQuiz() {
+  var nameInput = document.getElementById("name").value.trim();
+  studentName = nameInput || "طالب";
+  document.getElementById("start").classList.add("hidden");
+  document.getElementById("quiz").classList.remove("hidden");
+  showQuestion();
+}
+
+function showQuestion() {
+  var q = questions[current];
+  document.getElementById("counter").textContent = "السؤال " + (current + 1) + " من " + questions.length;
+  document.getElementById("scoreDisplay").textContent = "النقاط: " + score;
+  document.getElementById("question").textContent = q.q;
+
+  var optsDiv = document.getElementById("options");
+  optsDiv.innerHTML = "";
+  var letters = ["أ", "ب", "ج", "د"];
+
+  for (var i = 0; i < q.o.length; i++) {
+    (function(index) {
+      var btn = document.createElement("button");
+      btn.className = "opt";
+      btn.textContent = letters[index] + ") " + q.o[index];
+      btn.onclick = function() { checkAnswer(index, btn); };
+      optsDiv.appendChild(btn);
+    })(i);
+  }
+}
+
+function checkAnswer(selectedIndex, btn) {
+  var q = questions[current];
+  var buttons = document.querySelectorAll(".opt");
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].disabled = true;
+  }
+
+  buttons[q.a].classList.add("correct");
+
+  if (selectedIndex === q.a) {
+    score++;
+  } else {
+    btn.classList.add("wrong");
+  }
+
+  document.getElementById("scoreDisplay").textContent = "النقاط: " + score;
+
+  setTimeout(function() {
+    current++;
+    if (current < questions.length) {
+      showQuestion();
+    } else {
+      showResult();
+    }
+  }, 1200);
+}
+
+function showResult() {
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+
+  var percent = Math.round((score / questions.length) * 100);
+  document.getElementById("finalScore").textContent = score + " / " + questions.length;
+
+  var msg = "";
+  if (percent === 100) msg = "🏆 علامة كاملة! أنت الأفضل";
+  else if (percent >= 90) msg = "🌟 ممتاز! أداء رائع";
+  else if (percent >= 75) msg = "👏 جيد جداً! استمر";
+  else if (percent >= 50) msg = "👍 جيد، تحتاج لمراجعة";
+  else msg = "📚 يحتاج لمزيد من المذاكرة";
+
+  document.getElementById("msg").textContent = msg;
+  document.getElementById("nameResult").textContent = "👤 الطالب: " + studentName + " | النسبة: " + percent + "%";
+
+  // ✨ مفاجأة الطالب المثالي: 30 / 30
+  if (score === questions.length) {
+    document.getElementById("perfectBox").classList.remove("hidden");
+    document.getElementById("heroName").textContent =
+      "مبروووووك أحسنت 🎊 أنت بطل ومميز يا " + studentName + " ✨";
+    document.getElementById("futureLine").innerHTML =
+      "🌟 ستكون <span>ذا شأن</span> ويُشار إليك <span>بالبنان</span> في المستقبل 🌟";
+
+    launchConfetti();
+  }
+}
+
+/* 🎊 إطلاق قصاصات الاحتفال */
+function launchConfetti() {
+  var emojis = ["🎉","🎊","⭐","🌟","✨","👑","🏆","💫","🎈","🥇","💎","🌈"];
+  var colors = ["#ffd700","#ff6b6b","#4ecdc4","#ffe66d","#a8e6cf","#ff8fab"];
+
+  // قصاصات متتالية لمدة 6 ثوان
+  var duration = 6000;
+  var startTime = Date.now();
+
+  function spawn() {
+    if (Date.now() - startTime > duration) return;
+
+    var c = document.createElement("div");
+    c.className = "confetti";
+    c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.fontSize = (16 + Math.random() * 20) + "px";
+    c.style.animationDuration = (2.5 + Math.random() * 2) + "s";
+    c.style.color = colors[Math.floor(Math.random() * colors.length)];
+    document.body.appendChild(c);
+
+    setTimeout(function() { c.remove(); }, 5000);
+
+    setTimeout(spawn, 120 + Math.random() * 180);
+  }
+  spawn();
+}
+</script>
+</body>
+</html>
